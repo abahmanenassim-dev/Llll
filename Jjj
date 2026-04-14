@@ -1,0 +1,367 @@
+-- Sarlavha
+
+local Title = Instance.new("TextLabel")
+
+Title.Size = UDim2.new(1, 0, 0, 45)
+
+Title.Text = "ARENA MENU"
+
+Title.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+Title.BackgroundTransparency = 1
+
+Title.Font = Enum.Font.GothamBold
+
+Title.TextSize = 16
+
+Title.Parent = MainFrame
+
+
+-- Tugmalar konteyneri
+
+local Container = Instance.new("Frame")
+
+Container.Size = UDim2.new(1, 0, 1, -45)
+
+Container.Position = UDim2.new(0, 0, 0, 45)
+
+Container.BackgroundTransparency = 1
+
+Container.Parent = MainFrame
+
+
+local UIList = Instance.new("UIListLayout")
+
+UIList.Parent = Container
+
+UIList.Padding = UDim.new(0, 10)
+
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+
+-- Funksiyalar
+
+_G.Collect = false
+
+_G.NoClip = false
+
+_G.AutoClick = false
+
+
+local function NewButton(text, stateVar, callback)
+
+    local btn = Instance.new("TextButton")
+
+    btn.Size = UDim2.new(0.85, 0, 0, 42)
+
+    btn.BackgroundColor3 = Color3.fromRGB(180, 40, 40) -- Qizil (Off)
+
+    btn.Text = text .. " : OFF"
+
+    btn.TextColor3 = Color3.new(1,1,1)
+
+    btn.Font = Enum.Font.GothamSemibold
+
+    btn.TextSize = 13
+
+    btn.Parent = Container
+
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+
+btn.MouseButton1Click:Connect(function()
+
+        _G[stateVar] = not _G[stateVar]
+
+        btn.BackgroundColor3 = _G[stateVar] and Color3.fromRGB(40, 180, 40) or Color3.fromRGB(180, 40, 40)
+
+        btn.Text = text .. " : " .. (_G[stateVar] and "ON" or "OFF")
+
+        callback(_G[stateVar])
+
+    end)
+
+end
+
+
+-- 1. TOUCH COLLECT
+
+NewButton("TOUCH COLLECT", "Collect", function()
+
+    task.spawn(function()
+
+        while _G.Collect do
+
+            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+
+                for _, item in pairs(workspace:GetDescendants()) do
+
+                    if item:IsA("TouchTransmitter") and item.Parent then
+
+                        local part = item.Parent
+
+                        local dist = (LocalPlayer.Character.HumanoidRootPart.Position - part.Position).Magnitude
+
+                        if dist < 25 then
+
+                            firetouchinterest(LocalPlayer.Character.HumanoidRootPart, part, 0)
+
+                            firetouchinterest(LocalPlayer.Character.HumanoidRootPart, part, 1)
+
+                        end
+
+                    end
+
+                end
+
+            end
+
+            task.wait(0.2)
+
+        end
+
+    end)
+
+end)
+
+
+-- 2. NO-CLIP
+
+NewButton("NO-CLIP", "NoClip", function() end)
+
+RunService.Stepped:Connect(function()
+
+    if _G.NoClip and LocalPlayer.Character then
+
+        for _, v in pairs(LocalPlayer.Character:GetDescendants()) do
+
+            if v:IsA("BasePart") then v.CanCollide = false end
+
+        end
+
+    end
+
+end)
+
+
+-- 3. AUTO CLICKER
+
+NewButton("AUTO CLICKER", "AutoClick", function()
+
+    task.spawn(function()
+
+        while _G.AutoClick do
+
+            for _, p in pairs(workspace:GetDescendants()) do
+
+                if p:IsA("ProximityPrompt") then
+
+                    if LocalPlayer.Character and (LocalPlayer.Character.HumanoidRootPart.Position - p.Parent.Position).Magnitude < 15 then
+
+                        fireproximityprompt(p)
+
+                    end
+
+                end
+
+            end
+
+            task.wait(0.05)
+
+        end
+
+    end)
+
+end)
+
+
+-- Toggle Menu
+
+ToggleButton.MouseButton1Click:Connect(function()
+
+    MainFrame.Visible = not MainFrame.Visible
+
+end)-- Sarlavha
+
+local Title = Instance.new("TextLabel")
+
+Title.Size = UDim2.new(1, 0, 0, 45)
+
+Title.Text = "ARENA MENU"
+
+Title.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+Title.BackgroundTransparency = 1
+
+Title.Font = Enum.Font.GothamBold
+
+Title.TextSize = 16
+
+Title.Parent = MainFrame
+
+
+-- Tugmalar konteyneri
+
+local Container = Instance.new("Frame")
+
+Container.Size = UDim2.new(1, 0, 1, -45)
+
+Container.Position = UDim2.new(0, 0, 0, 45)
+
+Container.BackgroundTransparency = 1
+
+Container.Parent = MainFrame
+
+
+local UIList = Instance.new("UIListLayout")
+
+UIList.Parent = Container
+
+UIList.Padding = UDim.new(0, 10)
+
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+
+-- Funksiyalar
+
+_G.Collect = false
+
+_G.NoClip = false
+
+_G.AutoClick = false
+
+
+local function NewButton(text, stateVar, callback)
+
+    local btn = Instance.new("TextButton")
+
+    btn.Size = UDim2.new(0.85, 0, 0, 42)
+
+    btn.BackgroundColor3 = Color3.fromRGB(180, 40, 40) -- Qizil (Off)
+
+    btn.Text = text .. " : OFF"
+
+    btn.TextColor3 = Color3.new(1,1,1)
+
+    btn.Font = Enum.Font.GothamSemibold
+
+    btn.TextSize = 13
+
+    btn.Parent = Container
+
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+
+btn.MouseButton1Click:Connect(function()
+
+        _G[stateVar] = not _G[stateVar]
+
+        btn.BackgroundColor3 = _G[stateVar] and Color3.fromRGB(40, 180, 40) or Color3.fromRGB(180, 40, 40)
+
+        btn.Text = text .. " : " .. (_G[stateVar] and "ON" or "OFF")
+
+        callback(_G[stateVar])
+
+    end)
+
+end
+
+
+-- 1. TOUCH COLLECT
+
+NewButton("TOUCH COLLECT", "Collect", function()
+
+    task.spawn(function()
+
+        while _G.Collect do
+
+            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+
+                for _, item in pairs(workspace:GetDescendants()) do
+
+                    if item:IsA("TouchTransmitter") and item.Parent then
+
+                        local part = item.Parent
+
+                        local dist = (LocalPlayer.Character.HumanoidRootPart.Position - part.Position).Magnitude
+
+                        if dist < 25 then
+
+                            firetouchinterest(LocalPlayer.Character.HumanoidRootPart, part, 0)
+
+                            firetouchinterest(LocalPlayer.Character.HumanoidRootPart, part, 1)
+
+                        end
+
+                    end
+
+                end
+
+            end
+
+            task.wait(0.2)
+
+        end
+
+    end)
+
+end)
+
+
+-- 2. NO-CLIP
+
+NewButton("NO-CLIP", "NoClip", function() end)
+
+RunService.Stepped:Connect(function()
+
+    if _G.NoClip and LocalPlayer.Character then
+
+        for _, v in pairs(LocalPlayer.Character:GetDescendants()) do
+
+            if v:IsA("BasePart") then v.CanCollide = false end
+
+        end
+
+    end
+
+end)
+
+
+-- 3. AUTO CLICKER
+
+NewButton("AUTO CLICKER", "AutoClick", function()
+
+    task.spawn(function()
+
+        while _G.AutoClick do
+
+            for _, p in pairs(workspace:GetDescendants()) do
+
+                if p:IsA("ProximityPrompt") then
+
+                    if LocalPlayer.Character and (LocalPlayer.Character.HumanoidRootPart.Position - p.Parent.Position).Magnitude < 15 then
+
+                        fireproximityprompt(p)
+
+                    end
+
+                end
+
+            end
+
+            task.wait(0.05)
+
+        end
+
+    end)
+
+end)
+
+
+-- Toggle Menu
+
+ToggleButton.MouseButton1Click:Connect(function()
+
+    MainFrame.Visible = not MainFrame.Visible
+
+end)
